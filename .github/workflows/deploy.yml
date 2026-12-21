@@ -31,7 +31,7 @@ jobs:
       - name: Загружаем артефакт для Pages
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '/dist' # Укажите папку, куда попадают готовые файлы сайта
+          path: '.' # Укажите папку, куда попадают готовые файлы сайта
 
       - name: Деплой на GitHub Pages
         uses: actions/deploy-pages@v4
