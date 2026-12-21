@@ -26,7 +26,7 @@ jobs:
       # ЗДЕСЬ ВЫ ПИШЕТЕ СВОИ КОМАНДЫ
       - name: Запуск моей команды
         run: |
-          pip install -r requirements.txt && pip install --upgrade pip && uvicorn main:app
+          pip install -r requirements.txt && pip install --upgrade pip && nohup uvicorn main:app --host 0.0.0.0 --port 8000 > uvicorn.log 2>&1 &
 
       - name: Загружаем артефакт для Pages
         uses: actions/upload-pages-artifact@v3
