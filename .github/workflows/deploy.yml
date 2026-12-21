@@ -1,0 +1,37 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"] # Срабатывает при пуше в ветку main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачиваем код
+        uses: actions/checkout@v4
+
+      # Если нужен Node.js, Python и т.д., добавляется шаг установки окружения
+      - name: Установка Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12' # Можете указать нужную вам версию, например '3.11' или '3.x'
+          cache: 'pip' # Раскомментируйте эту строку, если у вас есть requirements.txt (ускорит сборку)
+
+      # ЗДЕСЬ ВЫ ПИШЕТЕ СВОИ КОМАНДЫ
+      - name: Запуск моей команды
+        run: |
+          pip install -r requirements.txt && pip install --upgrade pip && uvicorn main:app
+
+      - name: Загружаем артефакт для Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '/dist' # Укажите папку, куда попадают готовые файлы сайта
+
+      - name: Деплой на GitHub Pages
+        uses: actions/deploy-pages@v4
